@@ -1,0 +1,33 @@
+# Datos de cada persona fuera del repositorio del proyecto
+/data/
+/local/
+/private/
+/backups/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+__pycache__/
+.DS_Store
+
+# Dependencias y artefactos derivados de la web
+web/node_modules/
+web/site/_worker.js
+web/test-output/
+
+# Entornos y cachés de herramientas
+.venv/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Resultados de empaquetado; los genera build_local.py
+build/
+dist/
+*.spec
+
+# Cobertura de pruebas si se ejecuta coverage.py
+.coverage
+.coverage.*
+htmlcov/

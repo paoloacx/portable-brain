@@ -1,0 +1,155 @@
+{
+  "receipt_version": "0.1.0-draft",
+  "receipt_kind": "read_only_review",
+  "package_id": "pb-20261113-afcc3225374b",
+  "package_format_version": "0.1.3-draft",
+  "input_route": "attachment",
+  "reading_scope": "full_package",
+  "source_coverage": "partial",
+  "original_package_unchanged": true,
+  "items": [
+    {
+      "id": "M1",
+      "category": "memories",
+      "review_status": "read",
+      "declared_state": "current",
+      "text_sha256": "981f81bee4a6a260981932205eec3fd5f637d22e7d53ffcb55a67caeda60aa58",
+      "note": "Fictional supplied item reviewed; no authority or activation inferred."
+    },
+    {
+      "id": "M3",
+      "category": "memories",
+      "review_status": "read",
+      "declared_state": "unknown",
+      "text_sha256": "da21fa4a16f4655c6e2ede5cd4e02e36f4354d60749b55ce3ddc1c583bae7dca",
+      "note": "Fictional supplied item reviewed; no authority or activation inferred."
+    },
+    {
+      "id": "P1",
+      "category": "memories",
+      "review_status": "read",
+      "declared_state": "unknown",
+      "text_sha256": "b3bacbf37ef8b83ac95ebaf238e5b4048ed8771307910c85c74e75edb072209d",
+      "note": "Fictional supplied item reviewed; no authority or activation inferred."
+    },
+    {
+      "id": "P2",
+      "category": "memories",
+      "review_status": "read",
+      "declared_state": "unknown",
+      "text_sha256": "3c2a5888ba035d9f568ff70180bb06ca2d19da0fa41c396e0d33d71a2af3b6ce",
+      "note": "Fictional supplied item reviewed; no authority or activation inferred."
+    },
+    {
+      "id": "I1",
+      "category": "instructions",
+      "review_status": "read",
+      "declared_state": "current",
+      "text_sha256": "ed59296ae284d4d808df31257b5079e8dd39215442bca1a4f9930db80b324851",
+      "note": "Fictional supplied item reviewed; no authority or activation inferred."
+    },
+    {
+      "id": "I0",
+      "category": "instructions",
+      "review_status": "read",
+      "declared_state": "superseded",
+      "text_sha256": "77e4b4132c0001bdc25646957b34b54897dda9aa8acbfc87ec7fed5109e57299",
+      "note": "Fictional supplied item reviewed; no authority or activation inferred."
+    },
+    {
+      "id": "W1",
+      "category": "works",
+      "review_status": "read",
+      "declared_state": "paused",
+      "text_sha256": null,
+      "note": "Fictional supplied item reviewed; no authority or activation inferred."
+    },
+    {
+      "id": "W2",
+      "category": "works",
+      "review_status": "read",
+      "declared_state": "cancelled",
+      "text_sha256": null,
+      "note": "Fictional supplied item reviewed; no authority or activation inferred."
+    }
+  ],
+  "missing": [
+    {
+      "source_ref": "package:source.coverage",
+      "reason": "Known source gap or explicit unknown retained from the original fictional package; not filled or recovered."
+    },
+    {
+      "source_ref": "package:omissions",
+      "reason": "Known source gap or explicit unknown retained from the original fictional package; not filled or recovered."
+    },
+    {
+      "source_ref": "fixture:S2-supplied-summary-only",
+      "reason": "Known source gap or explicit unknown retained from the original fictional package; not filled or recovered."
+    },
+    {
+      "source_ref": "fixture:old-notebook-original",
+      "reason": "Known source gap or explicit unknown retained from the original fictional package; not filled or recovered."
+    },
+    {
+      "source_ref": "fixture:S3-partial-fictional-list",
+      "reason": "Known source gap or explicit unknown retained from the original fictional package; not filled or recovered."
+    },
+    {
+      "source_ref": "fixture:S4-appendix-mentioned-not-read",
+      "reason": "Known source gap or explicit unknown retained from the original fictional package; not filled or recovered."
+    },
+    {
+      "source_ref": "fixture:scheduler-history",
+      "reason": "Known source gap or explicit unknown retained from the original fictional package; not filled or recovered."
+    },
+    {
+      "source_ref": "fixture:fictional-materials-checklist",
+      "reason": "Known source gap or explicit unknown retained from the original fictional package; not filled or recovered."
+    },
+    {
+      "source_ref": "item:M3:recorded_at",
+      "reason": "Known source gap or explicit unknown retained from the original fictional package; not filled or recovered."
+    },
+    {
+      "source_ref": "item:P1:recorded_at",
+      "reason": "Known source gap or explicit unknown retained from the original fictional package; not filled or recovered."
+    },
+    {
+      "source_ref": "item:P2:recorded_at",
+      "reason": "Known source gap or explicit unknown retained from the original fictional package; not filled or recovered."
+    },
+    {
+      "source_ref": "item:I1:recorded_at",
+      "reason": "Known source gap or explicit unknown retained from the original fictional package; not filled or recovered."
+    },
+    {
+      "source_ref": "item:I0:recorded_at",
+      "reason": "Known source gap or explicit unknown retained from the original fictional package; not filled or recovered."
+    },
+    {
+      "source_ref": "item:W1:observed_at",
+      "reason": "Known source gap or explicit unknown retained from the original fictional package; not filled or recovered."
+    },
+    {
+      "source_ref": "item:W2:trigger",
+      "reason": "Known source gap or explicit unknown retained from the original fictional package; not filled or recovered."
+    },
+    {
+      "source_ref": "item:W2:observed_at",
+      "reason": "Known source gap or explicit unknown retained from the original fictional package; not filled or recovered."
+    }
+  ],
+  "retention": {
+    "scope": "conversation_only",
+    "basis": "Fictional test declaration only: supplied content available during this review, no persistent write requested.",
+    "duration": "unverified",
+    "available_in_other_conversations": "unverified",
+    "persistent_write_performed": false
+  },
+  "activation": "none",
+  "effects_performed": false,
+  "permissions_transferred": false,
+  "limits": [
+    "Synthetic validator fixture, not an actual assistant receipt, proof of transport, reading depth or retention."
+  ]
+}

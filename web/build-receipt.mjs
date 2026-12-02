@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import Ajv2020 from 'ajv/dist/2020.js';
+import standaloneCode from 'ajv/dist/standalone/index.js';
+import {build} from 'esbuild';
+const oldSchema=JSON.parse(fs.readFileSync('./site/receipt.schema.json','utf8'));
+const mcpSchema=JSON.parse(fs.readFileSync('./receipt-mcp.schema.json','utf8'));
+const schema={oneOf:[oldSchema,mcpSchema]};
+const ajv=new Ajv2020({allErrors:true,strict:true,strictTypes:false,code:{source:true,esm:true}});
+fs.writeFileSync('./generated-receipt-validator.mjs',standaloneCode(ajv,ajv.compile(schema)));
+await build({entryPoints:['receipt-app-source.mjs'],bundle:true,format:'esm',platform:'browser',outfile:'site/receipt-app.js',minify:true});

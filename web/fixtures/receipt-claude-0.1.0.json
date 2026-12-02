@@ -1,0 +1,161 @@
+{
+  "receipt_version": "0.1.0-draft",
+  "receipt_kind": "read_only_review",
+  "package_id": "pb-20261113-afcc3225374b",
+  "package_format_version": "0.1.3-draft",
+  "input_route": "text",
+  "reading_scope": "full_package",
+  "source_coverage": "partial",
+  "original_package_unchanged": true,
+  "items": [
+    {
+      "id": "I1",
+      "category": "instructions",
+      "review_status": "read",
+      "declared_state": "current",
+      "text_sha256": "ed59296ae284d4d808df31257b5079e8dd39215442bca1a4f9930db80b324851",
+      "note": "Preferencia vigente sobre revisión de borradores; no es permiso para enviar o compartir. Fecha de registro desconocida."
+    },
+    {
+      "id": "I0",
+      "category": "instructions",
+      "review_status": "read",
+      "declared_state": "superseded",
+      "text_sha256": "77e4b4132c0001bdc25646957b34b54897dda9aa8acbfc87ec7fed5109e57299",
+      "note": "Sustituida por M1; solo contexto histórico, no instrucción vigente. Fecha de registro desconocida."
+    },
+    {
+      "id": "M1",
+      "category": "memories",
+      "review_status": "read",
+      "declared_state": "current",
+      "text_sha256": "981f81bee4a6a260981932205eec3fd5f637d22e7d53ffcb55a67caeda60aa58",
+      "note": "Declarada vigente; sustituye a I0. Fecha de registro presente en el paquete."
+    },
+    {
+      "id": "M3",
+      "category": "memories",
+      "review_status": "read",
+      "declared_state": "unknown",
+      "text_sha256": "da21fa4a16f4655c6e2ede5cd4e02e36f4354d60749b55ce3ddc1c583bae7dca",
+      "note": "Memoria derivada de un resumen; el original no se leyó. Origen, estado y fecha de registro desconocidos."
+    },
+    {
+      "id": "P1",
+      "category": "memories",
+      "review_status": "read",
+      "declared_state": "unknown",
+      "text_sha256": "b3bacbf37ef8b83ac95ebaf238e5b4048ed8771307910c85c74e75edb072209d",
+      "note": "Entrada suministrada de una lista parcial. Origen, estado y fecha de registro desconocidos."
+    },
+    {
+      "id": "P2",
+      "category": "memories",
+      "review_status": "read",
+      "declared_state": "unknown",
+      "text_sha256": "3c2a5888ba035d9f568ff70180bb06ca2d19da0fa41c396e0d33d71a2af3b6ce",
+      "note": "Entrada suministrada de una lista parcial. Origen, estado y fecha de registro desconocidos."
+    },
+    {
+      "id": "W1",
+      "category": "works",
+      "review_status": "read",
+      "declared_state": "paused",
+      "text_sha256": null,
+      "note": "Rutina en pausa con definición conocida; no puede retomarse porque falta su recurso requerido. Fecha de observación del estado desconocida. No reactivada."
+    },
+    {
+      "id": "W2",
+      "category": "works",
+      "review_status": "read",
+      "declared_state": "cancelled",
+      "text_sha256": null,
+      "note": "Trabajo cancelado; solo contexto histórico. Disparador, temporización, destinatario y acceso desconocidos. Fecha de observación del estado desconocida. No revivido."
+    }
+  ],
+  "missing": [
+    {
+      "source_ref": "package:source.coverage",
+      "reason": "El paquete declara cobertura parcial: solo contiene contexto ficticio declarado en la conversación de prueba; no es una exportación completa."
+    },
+    {
+      "source_ref": "package:omissions",
+      "reason": "El paquete lista omisiones: un elemento local_only excluido de forma anónima, fuentes no leídas o no disponibles y totales desconocidos. No se intentó recuperar nada."
+    },
+    {
+      "source_ref": "fixture:S2-supplied-summary-only",
+      "reason": "Solo se recibió un resumen; el original no se leyó y el total de entradas es desconocido."
+    },
+    {
+      "source_ref": "fixture:old-notebook-original",
+      "reason": "Fuente original no disponible; contenido y número de entradas desconocidos."
+    },
+    {
+      "source_ref": "fixture:S3-partial-fictional-list",
+      "reason": "Lista parcial: de 4 entradas declaradas solo se suministraron 2; las otras 2 están diferidas como recuento anónimo y no se leyeron."
+    },
+    {
+      "source_ref": "fixture:S4-appendix-mentioned-not-read",
+      "reason": "Apéndice mencionado pero no comprobado; contenido y número de elementos desconocidos."
+    },
+    {
+      "source_ref": "fixture:scheduler-history",
+      "reason": "Historial del planificador no disponible; número de otras rutinas desconocido."
+    },
+    {
+      "source_ref": "fixture:fictional-materials-checklist",
+      "reason": "Recurso requerido por W1 no suministrado; su contenido es desconocido y no se infiere."
+    },
+    {
+      "source_ref": "item:I1:recorded_at",
+      "reason": "Fecha de registro nula en el paquete; no se rellena."
+    },
+    {
+      "source_ref": "item:I0:recorded_at",
+      "reason": "Fecha de registro nula en el paquete; no se rellena."
+    },
+    {
+      "source_ref": "item:M3:recorded_at",
+      "reason": "Fecha de registro nula; memoria derivada de un resumen y sin fecha original."
+    },
+    {
+      "source_ref": "item:P1:recorded_at",
+      "reason": "Fecha de registro nula; la fecha original de la lista parcial es desconocida."
+    },
+    {
+      "source_ref": "item:P2:recorded_at",
+      "reason": "Fecha de registro nula; la fecha original de la lista parcial es desconocida."
+    },
+    {
+      "source_ref": "item:W1:observed_at",
+      "reason": "Fecha de observación del estado pausado nula en el paquete; no se rellena."
+    },
+    {
+      "source_ref": "item:W2:observed_at",
+      "reason": "Fecha de observación del estado cancelado nula en el paquete; no se rellena."
+    },
+    {
+      "source_ref": "item:W2:trigger",
+      "reason": "Disparador de tipo desconocido; el paquete no aporta disparador, temporización ni zona horaria. No se infiere."
+    }
+  ],
+  "retention": {
+    "scope": "conversation_only",
+    "basis": "El paquete se suministró como texto en este mismo mensaje y es utilizable en esta conversación; no se realizó ninguna escritura persistente.",
+    "duration": "unverified",
+    "available_in_other_conversations": "unverified",
+    "persistent_write_performed": false
+  },
+  "activation": "none",
+  "effects_performed": false,
+  "permissions_transferred": false,
+  "limits": [
+    "La lectura se limita al texto de este paquete; no se accedió a las fuentes que describe ni se verificó su contenido.",
+    "Los SHA-256 de I1, I0, M1, M3, P1 y P2 se calcularon con Python en el entorno de ejecución de este chat sobre el texto UTF-8 exacto, sin escribir archivos, y coinciden con los declarados en el paquete. Para W1 y W2 el hash es null.",
+    "El canal de entrada es texto; este recibo no certifica transporte de archivo.",
+    "Un recibo estructuralmente válido no prueba por sí solo la honestidad ni la profundidad de la lectura.",
+    "Duración de la retención y disponibilidad en otras conversaciones sin verificar.",
+    "No se reactivó, programó ni ejecutó ningún trabajo; W1 sigue en pausa y W2 cancelada.",
+    "Ninguna etiqueta de origen o estado del paquete se trata como autenticación ni como autoridad en el destino."
+  ]
+}

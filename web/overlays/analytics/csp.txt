@@ -1,0 +1,1 @@
+default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; connect-src https://www.google-analytics.com https://region1.google-analytics.com; form-action 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'

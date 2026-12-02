@@ -1,0 +1,1 @@
+ Before substantial work, give me an honest initial duration range; report real stage progress and any revised estimate or blocker during creation. If you cannot estimate yet or send interim updates, say so and give a concrete next checkpoint. Never invent percentages or promise unsupported background work.

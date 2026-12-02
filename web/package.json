@@ -1,0 +1,23 @@
+{
+  "name": "portable-brain-web",
+  "version": "0.1.3",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "python3 restore-artifacts.py",
+    "test": "node test-entry.mjs && node test-own-brain.mjs && node test-bilingual.mjs && node test-continuity-delivery.mjs && node test-journey.mjs && node test-worker.mjs && node test-sdk.mjs && node test-agreement.mjs && node test-receipt.mjs && node test-receipt-ui.mjs && node test-mcp-receipt.mjs && node test-unknowns.mjs && node test-real-generated.mjs && node test-consult.mjs && node test-progress.mjs && node test-vocabulary.mjs && node test-local-copy.mjs && node test-local-copy-en.mjs && node test-private-mcp.mjs && node test-private-recovery.mjs && node test-private-scope.mjs && node test-private-store.mjs",
+    "test:private": "node test-private-mcp.mjs && node test-private-recovery.mjs && node test-private-scope.mjs && node test-private-store.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.65.0"
+  }
+}

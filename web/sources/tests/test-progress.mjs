@@ -1,0 +1,16 @@
+import{tmpdir as _pbTmp}from'node:os';import{mkdirSync as _pbMkdir}from'node:fs';import{join as _pbJoin}from'node:path';const SHOTS=process.env.BRAIN_SHOTS||_pbJoin(_pbTmp(),'portable-brain-shots');_pbMkdir(SHOTS,{recursive:true});
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import fs from 'node:fs';
+import {chromium} from 'playwright';
+import worker from './site/_worker.js';
+import {ownBrainPrompt,destinations} from './site/own-brain.js';
+import {DEMO,RECEIVER} from './site/copy-data.js';
+const marker='TIME ESTIMATE AND REAL PROGRESS';
+assert(RECEIVER.includes(marker));assert(DEMO.extensions['portable-brain.handoff.v1'].for_receiving_assistant.includes(marker));
+for(const lang of ['es','en'])for(const choice of Object.keys(destinations)){const s=ownBrainPrompt(lang,choice);assert(s.includes('Include an honest initial time estimate'));assert(s.includes('give or revise the initial duration range'));assert(s.includes(marker));assert(s.includes('5-10 minutes'));assert(s.includes('before it expires'));}
+for(const name of ['app.js','app-en.js']){const s=fs.readFileSync('./site/'+name,'utf8');assert(s.includes('give me an honest initial duration range'));assert(s.includes(marker));}
+for(const name of ['export-guide.txt','receive-guide.txt'])assert(fs.readFileSync('./site/'+name,'utf8').includes(marker));
+const server=http.createServer(async(req,res)=>{const r=await worker.fetch(new Request('http://127.0.0.1:9388'+req.url));res.writeHead(r.status,Object.fromEntries(r.headers));res.end(Buffer.from(await r.arrayBuffer()));});await new Promise(r=>server.listen(9388,r));
+const browser=await chromium.launch();fs.mkdirSync(`${SHOTS}/brain-progress21`,{recursive:true});
+try{for(const lang of ['es','en'])for(const mode of ['own-brain','move'])for(const width of [320,390,1440]){const ctx=await browser.newContext({viewport:{width,height:1000},permissions:['clipboard-read','clipboard-write']});const p=await ctx.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto((process.env.LIVE||'http://127.0.0.1:9388')+'/'+mode+(lang==='en'?'-en':'')+'.html');const reject=p.getByRole('button',{name:lang==='en'?'Reject':'Rechazar',exact:true});if(await reject.isVisible())await reject.click();await p.locator('.creation-progress:not(.saving-verification)').scrollIntoViewIfNeeded();await p.screenshot({path:`${SHOTS}/brain-progress21/${process.env.LIVE?'live':'local'}-${mode}-${lang}-${width}.png`});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));if(mode==='own-brain'){for(const choice of Object.keys(destinations)){await p.locator('#storage').selectOption(choice);assert((await p.locator('#own-prompt').inputValue()).includes(marker));}}else{await p.locator('#copy-link').click();assert((await p.evaluate(()=>navigator.clipboard.readText())).includes('give me an honest initial duration range'));await p.locator('#copy-message').click();assert((await p.evaluate(()=>navigator.clipboard.readText())).includes(marker));}assert.deepEqual(errors,[]);await ctx.close();}console.log('PASS progress: ES/EN × first-brain/migration × 320/390/1440; 12 storage-language combinations, link/full-text, complete guide metadata, no overflow or JS errors.');}finally{await browser.close();server.close();}

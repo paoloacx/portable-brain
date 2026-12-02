@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import Ajv2020 from 'ajv/dist/2020.js';
+import addFormats from 'ajv-formats';
+import standaloneCode from 'ajv/dist/standalone/index.js';
+import {build} from 'esbuild';
+const schema=JSON.parse(fs.readFileSync(new URL('./site/portable-brain.schema.json',import.meta.url)));
+const ajv=new Ajv2020({allErrors:true,code:{source:true,esm:true},strict:true,strictTypes:false});addFormats(ajv);
+const validate=ajv.compile(schema);
+fs.writeFileSync(new URL('./generated-validator.mjs',import.meta.url),standaloneCode(ajv,validate));
+await build({entryPoints:['generated-validator.mjs'],bundle:true,format:'esm',platform:'browser',outfile:'site/validator.js',minify:true});

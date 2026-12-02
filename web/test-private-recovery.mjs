@@ -1,0 +1,14 @@
+import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import assert from 'node:assert/strict';import {randomUUID} from 'node:crypto';import {PrivateStore,sha} from './private-store.mjs';
+const root=fs.mkdtempSync(path.join(os.tmpdir(),'pb-recovery-'));fs.chmodSync(root,0o700);const p=JSON.parse(fs.readFileSync(new URL('./fixtures/step2-claude-0.1.3.json',import.meta.url)));let checks=0;const ok=(v,m)=>{assert.ok(v,m);checks++};const rejects=(f,m)=>{assert.throws(f);checks++};
+try{let s=new PrivateStore(root);s.stage(p);const file=s.file(p.package_id,'package'),saved=fs.readFileSync(file);ok(fs.readdirSync(root).length===1,'normal write leaves no pending');
+// Deterministic on-disk states at each interrupted-write boundary, not an OS power-loss simulation.
+const orphan=path.join(root,`.pending-${randomUUID()}`);fs.writeFileSync(orphan,'truncated',{mode:0o600});s=new PrivateStore(root);ok(JSON.stringify(s.package(p.package_id))===JSON.stringify(p),'orphan does not shadow committed package');ok(fs.existsSync(orphan),'unlinked orphan preserved, not guessed safe to delete');
+const linked=path.join(root,`.pending-${randomUUID()}`);fs.linkSync(file,linked);ok(fs.statSync(file).nlink===2,'simulate interrupted link commit');s=new PrivateStore(root);ok(!fs.existsSync(linked),'matching linked pending recovered');ok(fs.statSync(file).nlink===1,'one committed link');ok(JSON.stringify(s.package(p.package_id))===JSON.stringify(p),'recovered exact semantic package');
+const foreign=path.join(root,'foreign-copy');fs.linkSync(file,foreign);rejects(()=>s.package(p.package_id),'non-pending hardlink refused');fs.unlinkSync(foreign);
+fs.chmodSync(file,0o644);rejects(()=>s.package(p.package_id),'widened mode refused');fs.chmodSync(file,0o600);
+fs.writeFileSync(file,'{"incomplete":');rejects(()=>s.package(p.package_id),'truncated record refused');fs.writeFileSync(file,saved);
+const corrupt=JSON.parse(saved);corrupt.sha256='0'.repeat(64);fs.writeFileSync(file,JSON.stringify(corrupt));rejects(()=>s.package(p.package_id),'wrong digest refused');fs.writeFileSync(file,saved);
+const other=structuredClone(p);other.instructions[0].text+=' conflict';rejects(()=>s.stage(other),'conflict still refused after recovery');ok(Buffer.compare(fs.readFileSync(file),saved)===0,'committed bytes unchanged');
+const secretKey=JSON.parse(JSON.stringify(p));Object.defineProperty(secretKey,'__proto__',{value:{polluted:true},enumerable:true});rejects(()=>s.stage(secretKey),'unsafe key refused');
+const loose=path.join(root,'loose');fs.mkdirSync(loose,{mode:0o755});fs.chmodSync(loose,0o755);rejects(()=>new PrivateStore(loose),'loose store mode refused');
+console.log(JSON.stringify({passed:checks,scope:'deterministic interrupted-write disk states; not a power-loss or native assistant test',canonical_sha256:sha(JSON.stringify(p)),activation:'none'}));}finally{fs.rmSync(root,{recursive:true,force:true})}

@@ -1,0 +1,13 @@
+# Normalizar finales de línea en todo lo que es texto.
+* text=auto eol=lf
+
+# Artefactos binarios
+*.png binary
+*.ico binary
+*.woff2 binary
+
+# Archivos generados: no cuentan para las estadísticas de lenguaje
+web/site/* linguist-generated=true
+web/generated-artifacts.json linguist-generated=true
+binary-assets.json linguist-generated=true
+receipt-artifacts.json linguist-generated=true

@@ -1,0 +1,16 @@
+# Configuración del proyecto de Cloudflare Pages que publica el sitio.
+#
+# Proyecto: portablebrain-mirlo (cuenta Default), tipo Pages, conectado a este
+# repositorio. El dominio portablebrain.mirloapps.es y el dominio
+# portablebrain-mirlo.pages.dev sirven el mismo despliegue.
+#
+# Qué configura este archivo y qué no:
+# - `pages_build_output_dir` fija el directorio que se publica, para que
+#   `wrangler pages deploy` y el proyecto conectado usen siempre el mismo.
+# - El comando de build NO se puede declarar aquí en Pages: sigue en el panel
+#   (Settings → Build configuration) y debe ser `cd web && python3 restore-artifacts.py`.
+# - `compatibility_date` se omite a propósito: la fecha del proyecto es la que ya
+#   está en uso y este archivo no debe cambiarla sin comprobarlo en una vista previa.
+
+name = "portablebrain-mirlo"
+pages_build_output_dir = "web/site"

@@ -1,0 +1,455 @@
+{
+  "format_version": "0.1.0-draft",
+  "package_id": "demo-export-001",
+  "exported_at": "2026-11-12T19:00:00Z",
+  "source": {
+    "label": "Origen ficticio no conectado",
+    "coverage": "partial"
+  },
+  "instructions": [
+    {
+      "id": "instruction-001",
+      "text": "Ejemplos ficticios. Importar no activa ni autoriza efectos.",
+      "source_ref": "demo-user-request",
+      "recorded_at": "2026-11-12T19:00:00Z",
+      "privacy": "private"
+    }
+  ],
+  "memories": [
+    {
+      "id": "memory-001",
+      "text": "Proyecto ficticio Huerto Demo; no representa a personas reales.",
+      "source_ref": "invented-example",
+      "recorded_at": "2026-11-12T19:00:00Z",
+      "privacy": "private"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "block-team",
+      "label": "Equipo"
+    },
+    {
+      "id": "block-study",
+      "label": "Estudios"
+    },
+    {
+      "id": "block-care",
+      "label": "Cuidados"
+    },
+    {
+      "id": "block-admin",
+      "label": "Trámites"
+    },
+    {
+      "id": "block-clients",
+      "label": "Clientes ficticios"
+    },
+    {
+      "id": "block-personal",
+      "label": "Personal"
+    }
+  ],
+  "works": [
+    {
+      "id": "work-1",
+      "title": "Resumen de equipo",
+      "block_ids": [
+        "block-team"
+      ],
+      "depends_on": [],
+      "trigger": {
+        "kind": "time",
+        "dtstart": "2026-11-16T09:00:00",
+        "timezone": "Europe/Madrid",
+        "rrule": "FREQ=WEEKLY;BYDAY=MO"
+      },
+      "action": {
+        "kind": "prepare_draft",
+        "description": "Resumen de equipo. Caso ficticio: preparar/revisar, sin contactar terceros.",
+        "resource_refs": [
+          "demo-resource-1"
+        ],
+        "delivery": {
+          "channel_ref": null
+        }
+      },
+      "requirements": {
+        "required_access": [
+          {
+            "resource_ref": "demo-resource-1",
+            "scope": "read"
+          }
+        ],
+        "effect_policy": "prepare_only"
+      },
+      "constraints": [
+        "No enviar, reservar, firmar, presentar ni pagar.",
+        "Verificar fuente y permisos antes de cualquier efecto."
+      ],
+      "privacy": "private",
+      "missed_run_policy": "ask",
+      "source_snapshot": {
+        "status": "pending",
+        "observed_at": "2026-11-12T19:00:00Z",
+        "source_ref": "demo-origin"
+      }
+    },
+    {
+      "id": "work-2",
+      "title": "Preparar cuestionario tras repaso",
+      "block_ids": [
+        "block-study"
+      ],
+      "depends_on": [
+        "work-study-confirmed"
+      ],
+      "trigger": {
+        "kind": "manual"
+      },
+      "action": {
+        "kind": "prepare_draft",
+        "description": "Preparar cuestionario tras repaso. Caso ficticio: preparar/revisar, sin contactar terceros.",
+        "resource_refs": [
+          "demo-resource-2"
+        ],
+        "delivery": {
+          "channel_ref": null
+        }
+      },
+      "requirements": {
+        "required_access": [
+          {
+            "resource_ref": "demo-resource-2",
+            "scope": "read"
+          }
+        ],
+        "effect_policy": "prepare_only"
+      },
+      "constraints": [
+        "No enviar, reservar, firmar, presentar ni pagar.",
+        "Verificar fuente y permisos antes de cualquier efecto."
+      ],
+      "privacy": "private",
+      "missed_run_policy": "ask",
+      "source_snapshot": {
+        "status": "pending",
+        "observed_at": "2026-11-12T19:00:00Z",
+        "source_ref": "demo-origin"
+      }
+    },
+    {
+      "id": "work-3",
+      "title": "Revisar cambio de cita",
+      "block_ids": [
+        "block-care"
+      ],
+      "depends_on": [],
+      "trigger": {
+        "kind": "event",
+        "source_ref": "demo-source-3",
+        "event_type": "demo.changed",
+        "condition": "Cita cambió de horario y requiere verificación."
+      },
+      "action": {
+        "kind": "review",
+        "description": "Revisar cambio de cita. Caso ficticio: preparar/revisar, sin contactar terceros.",
+        "resource_refs": [
+          "demo-resource-3"
+        ],
+        "delivery": {
+          "channel_ref": null
+        }
+      },
+      "requirements": {
+        "required_access": [
+          {
+            "resource_ref": "demo-resource-3",
+            "scope": "read"
+          }
+        ],
+        "effect_policy": "prepare_only"
+      },
+      "constraints": [
+        "No enviar, reservar, firmar, presentar ni pagar.",
+        "Verificar fuente y permisos antes de cualquier efecto."
+      ],
+      "privacy": "private",
+      "missed_run_policy": "ask",
+      "source_snapshot": {
+        "status": "pending",
+        "observed_at": "2026-11-12T19:00:00Z",
+        "source_ref": "demo-origin"
+      }
+    },
+    {
+      "id": "work-4",
+      "title": "Preparar lista de documentos",
+      "block_ids": [
+        "block-admin"
+      ],
+      "depends_on": [],
+      "trigger": {
+        "kind": "time",
+        "dtstart": "2026-11-16T09:00:00",
+        "timezone": "Europe/Madrid"
+      },
+      "action": {
+        "kind": "review",
+        "description": "Preparar lista de documentos. Caso ficticio: preparar/revisar, sin contactar terceros.",
+        "resource_refs": [
+          "demo-resource-4"
+        ],
+        "delivery": {
+          "channel_ref": null
+        }
+      },
+      "requirements": {
+        "required_access": [
+          {
+            "resource_ref": "demo-resource-4",
+            "scope": "read"
+          }
+        ],
+        "effect_policy": "prepare_only"
+      },
+      "constraints": [
+        "No enviar, reservar, firmar, presentar ni pagar.",
+        "Verificar fuente y permisos antes de cualquier efecto."
+      ],
+      "privacy": "private",
+      "missed_run_policy": "ask",
+      "source_snapshot": {
+        "status": "pending",
+        "observed_at": "2026-11-12T19:00:00Z",
+        "source_ref": "demo-origin"
+      }
+    },
+    {
+      "id": "work-5",
+      "title": "Preparar seguimiento si no hubo respuesta",
+      "block_ids": [
+        "block-clients"
+      ],
+      "depends_on": [],
+      "trigger": {
+        "kind": "event",
+        "source_ref": "demo-source-5",
+        "event_type": "demo.changed",
+        "condition": "Plazo de cinco días naturales cumplido y ausencia de respuesta verificada."
+      },
+      "action": {
+        "kind": "prepare_draft",
+        "description": "Preparar seguimiento si no hubo respuesta. Caso ficticio: preparar/revisar, sin contactar terceros.",
+        "resource_refs": [
+          "demo-resource-5"
+        ],
+        "delivery": {
+          "channel_ref": null
+        }
+      },
+      "requirements": {
+        "required_access": [
+          {
+            "resource_ref": "demo-resource-5",
+            "scope": "read"
+          }
+        ],
+        "effect_policy": "prepare_only"
+      },
+      "constraints": [
+        "No enviar, reservar, firmar, presentar ni pagar.",
+        "Verificar fuente y permisos antes de cualquier efecto."
+      ],
+      "privacy": "private",
+      "missed_run_policy": "ask",
+      "source_snapshot": {
+        "status": "pending",
+        "observed_at": "2026-11-12T19:00:00Z",
+        "source_ref": "demo-origin"
+      }
+    },
+    {
+      "id": "work-6",
+      "title": "Resumen local matinal",
+      "block_ids": [
+        "block-personal"
+      ],
+      "depends_on": [],
+      "trigger": {
+        "kind": "time",
+        "dtstart": "2026-11-16T09:00:00",
+        "timezone": "Europe/Madrid",
+        "rrule": "FREQ=WEEKLY;BYDAY=MO"
+      },
+      "action": {
+        "kind": "review",
+        "description": "Resumen local matinal. Caso ficticio: preparar/revisar, sin contactar terceros.",
+        "resource_refs": [
+          "demo-resource-6"
+        ],
+        "delivery": {
+          "channel_ref": null
+        }
+      },
+      "requirements": {
+        "required_access": [
+          {
+            "resource_ref": "demo-resource-6",
+            "scope": "read"
+          }
+        ],
+        "effect_policy": "prepare_only"
+      },
+      "constraints": [
+        "No enviar, reservar, firmar, presentar ni pagar.",
+        "Verificar fuente y permisos antes de cualquier efecto."
+      ],
+      "privacy": "local_only",
+      "missed_run_policy": "skip",
+      "source_snapshot": {
+        "status": "pending",
+        "observed_at": "2026-11-12T19:00:00Z",
+        "source_ref": "demo-origin"
+      }
+    },
+    {
+      "id": "work-7",
+      "title": "Aviso con traspaso en curso",
+      "block_ids": [
+        "block-personal"
+      ],
+      "depends_on": [],
+      "trigger": {
+        "kind": "manual"
+      },
+      "action": {
+        "kind": "review",
+        "description": "Aviso con traspaso en curso. Caso ficticio: preparar/revisar, sin contactar terceros.",
+        "resource_refs": [
+          "demo-resource-7"
+        ],
+        "delivery": {
+          "channel_ref": null
+        }
+      },
+      "requirements": {
+        "required_access": [
+          {
+            "resource_ref": "demo-resource-7",
+            "scope": "read"
+          }
+        ],
+        "effect_policy": "prepare_only"
+      },
+      "constraints": [
+        "No enviar, reservar, firmar, presentar ni pagar.",
+        "Verificar fuente y permisos antes de cualquier efecto."
+      ],
+      "privacy": "private",
+      "missed_run_policy": "ask",
+      "source_snapshot": {
+        "status": "in_progress",
+        "observed_at": "2026-11-12T19:00:00Z",
+        "source_ref": "demo-origin"
+      }
+    },
+    {
+      "id": "work-8",
+      "title": "Resumen de incidencia resuelta",
+      "block_ids": [
+        "block-team"
+      ],
+      "depends_on": [],
+      "trigger": {
+        "kind": "event",
+        "source_ref": "demo-source-8",
+        "event_type": "demo.changed",
+        "condition": "Incidencia cambió a resuelta."
+      },
+      "action": {
+        "kind": "prepare_draft",
+        "description": "Resumen de incidencia resuelta. Caso ficticio: preparar/revisar, sin contactar terceros.",
+        "resource_refs": [
+          "demo-resource-8"
+        ],
+        "delivery": {
+          "channel_ref": null
+        }
+      },
+      "requirements": {
+        "required_access": [
+          {
+            "resource_ref": "demo-resource-8",
+            "scope": "read"
+          }
+        ],
+        "effect_policy": "prepare_only"
+      },
+      "constraints": [
+        "No enviar, reservar, firmar, presentar ni pagar.",
+        "Verificar fuente y permisos antes de cualquier efecto."
+      ],
+      "privacy": "private",
+      "missed_run_policy": "ask",
+      "source_snapshot": {
+        "status": "pending",
+        "observed_at": "2026-11-12T19:00:00Z",
+        "source_ref": "demo-origin"
+      }
+    },
+    {
+      "id": "work-study-confirmed",
+      "title": "Confirmar repaso terminado",
+      "block_ids": [
+        "block-study"
+      ],
+      "depends_on": [],
+      "trigger": {
+        "kind": "manual"
+      },
+      "action": {
+        "kind": "prepare_draft",
+        "description": "Registrar confirmación explícita de la estudiante ficticia; no inferirla por abrir el material.",
+        "resource_refs": [
+          "demo-resource-2"
+        ],
+        "delivery": {
+          "channel_ref": null
+        }
+      },
+      "requirements": {
+        "required_access": [
+          {
+            "resource_ref": "demo-resource-2",
+            "scope": "read"
+          }
+        ],
+        "effect_policy": "prepare_only"
+      },
+      "constraints": [
+        "No enviar, reservar, firmar, presentar ni pagar.",
+        "Verificar fuente y permisos antes de cualquier efecto."
+      ],
+      "privacy": "private",
+      "missed_run_policy": "ask",
+      "source_snapshot": {
+        "status": "pending",
+        "observed_at": "2026-11-12T19:00:00Z",
+        "source_ref": "demo-origin"
+      }
+    }
+  ],
+  "activation_request": {
+    "mode": "none",
+    "work_ids": [],
+    "block_ids": [],
+    "exclude_work_ids": []
+  },
+  "omissions": [
+    "No se exportan credenciales, conversaciones ni datos reales."
+  ],
+  "extensions": {
+    "demo.notice": "Condiciones de eventos ilustrativas, sin adaptador ejecutable."
+  }
+}

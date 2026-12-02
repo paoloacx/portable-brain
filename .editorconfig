@@ -1,0 +1,23 @@
+# Estilo común para todo el repositorio.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{py,pyi}]
+indent_style = space
+indent_size = 4
+
+[*.{js,mjs,json,css,html,yml,yaml,toml}]
+indent_style = space
+indent_size = 2
+
+[*.md]
+# Las líneas de los documentos no se parten a mano; el espacio final no importa.
+trim_trailing_whitespace = false
+
+[Makefile]
+indent_style = tab

@@ -1,0 +1,55 @@
+{
+  "format_version": "0.1.0-draft",
+  "package_id": "context-demo-fictional-001",
+  "exported_at": "2026-11-12T19:00:00Z",
+  "source": {
+    "label": "Perfil completamente ficticio, sin cuenta conectada",
+    "coverage": "partial"
+  },
+  "instructions": [
+    {
+      "id": "fictional-tone",
+      "text": "Responde de forma directa; evita elogios de relleno.",
+      "source_ref": "fictional-user-preference",
+      "recorded_at": "2026-11-13T07:00:00Z",
+      "privacy": "private"
+    },
+    {
+      "id": "fictional-review",
+      "text": "Antes de compartir un borrador con otras personas, enséñamelo para revisión.",
+      "source_ref": "fictional-user-preference",
+      "recorded_at": "2026-11-13T07:00:00Z",
+      "privacy": "private"
+    }
+  ],
+  "memories": [
+    {
+      "id": "fictional-project",
+      "text": "Mi proyecto ficticio se llama Huerto Demo y está en fase de ideas.",
+      "source_ref": "fictional-profile",
+      "recorded_at": "2026-11-13T07:00:00Z",
+      "privacy": "private"
+    },
+    {
+      "id": "fictional-local",
+      "text": "La carpeta de apuntes del ejemplo debe permanecer solo en local.",
+      "source_ref": "fictional-profile",
+      "recorded_at": "2026-11-13T07:00:00Z",
+      "privacy": "local_only"
+    }
+  ],
+  "blocks": [],
+  "works": [],
+  "activation_request": {
+    "mode": "none",
+    "work_ids": [],
+    "block_ids": [],
+    "exclude_work_ids": []
+  },
+  "omissions": [
+    "No representa a una persona real. No contiene historial ni memoria extraídos de ninguna cuenta."
+  ],
+  "extensions": {
+    "demo.notice": "Prueba de memoria e instrucciones personales ficticias, independiente de tareas."
+  }
+}

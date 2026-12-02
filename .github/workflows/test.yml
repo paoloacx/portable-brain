@@ -1,0 +1,70 @@
+name: Pruebas
+
+# Comprobaciones de integración continua para un repositorio público:
+# núcleo Python con biblioteca estándar y pruebas web con navegador real.
+# No hay secretos, cuentas ni pasos de despliegue en este flujo.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Núcleo Python ${{ matrix.python-version }}
+    # ubuntu-latest ya es 26.04, donde setup-python no ofrece 3.9, que es el mínimo
+    # declarado en pyproject.toml. 22.04 mantiene las dos versiones de la matriz.
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.9 es el mínimo declarado en pyproject.toml; 3.12, una versión reciente.
+        python-version: ['3.9', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      # El núcleo y sus pruebas usan solo la biblioteca estándar: no se instalan
+      # dependencias. Las pruebas de interfaz Qt viven en gui_checks.py y no se
+      # ejecutan aquí porque necesitan PySide6 y un entorno gráfico.
+      - name: Pruebas del núcleo
+        run: python3 -m unittest discover -p "test_*.py" -v
+      # El esquema de la web no puede perder una restricción del esquema raíz.
+      - name: Los dos esquemas siguen siendo coherentes
+        run: python3 web/check-schemas.py
+      # Las reglas viven en pyproject.toml; aquí solo se ejecutan.
+      - name: Estilo y errores detectables (ruff)
+        run: |
+          python3 -m pip install --quiet ruff
+          python3 -m ruff check .
+
+  web:
+    name: Web (Node 22)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      # restore-artifacts.py reconstruye web/site desde las fuentes de web/.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      # Las pruebas de navegador guardan capturas de inspección en un directorio
+      # temporal (BRAIN_SHOTS); no escriben en rutas absolutas de una máquina.
+      - name: Dependencias, reconstrucción y pruebas
+        run: cd web && npm ci && npx playwright install --with-deps chromium && python3 restore-artifacts.py && npm test
+      # web/site, los generadores y las pruebas de navegador se reconstruyen desde
+      # web/sources y web/overlays. Reconstruir no puede cambiar nada de lo
+      # versionado ni dejar archivos sin seguimiento: si pasa, el repositorio y lo
+      # publicado se están separando.
+      - name: La reconstrucción no debe cambiar lo versionado
+        run: |
+          git status --porcelain
+          test -z "$(git status --porcelain)"

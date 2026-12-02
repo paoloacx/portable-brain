@@ -1,0 +1,99 @@
+# Historial de cambios
+
+Sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y agrupa los cambios por
+versión declarada. Las etiquetas del proyecto (`0.1.0-draft` en el núcleo raíz,
+`0.1.3-draft` en la web) son borradores propios, no versiones publicadas en un registro de
+paquetes. Estado y límites: [README.md](README.md).
+
+## [Sin publicar]
+
+### Añadido
+
+- Integración continua: núcleo en Python 3.9 y 3.12, web en Node 22 con Chromium, guardián
+  de esquemas y `ruff`. Falla si reconstruir `web/site` cambia algo versionado.
+- `Makefile` (`test`, `build`, `schemas`, `lint`, `verify`, `deploy-check`) y
+  `scripts/check-deploy.sh`, que compara el sitio publicado con `web/site`.
+- `wrangler.toml` con el proyecto de Cloudflare Pages y su directorio de salida.
+- `web/check-schemas.py`: el esquema publicado no puede perder ninguna restricción que el
+  esquema raíz exija.
+- Pruebas nuevas: mutaciones del comprobador (600 paquetes corrompidos), humo de la
+  interfaz Qt con la plataforma `offscreen`, ubicación y recuperación del almacén privado y
+  CSP real de las catorce páginas públicas.
+- Licencia MIT, `SECURITY.md`, `CONTRIBUTING.md` y este historial.
+
+### Corregido
+
+- `validate.py` ya no se bloquea con archivos que no son regulares ni lee sin límite, y
+  acepta los tipos numéricos y booleanos del esquema.
+- Un trabajo con disparador de evento ya no desaparece en silencio del preflight de accesos.
+- La conservación local exige los mismos permisos al comprobar que al escribir, sincroniza
+  el directorio y no invalida copias sanas cuando el comprobador añade un aviso.
+- El almacén privado rechaza el directorio personal, sus padres y el temporal compartido, y
+  tolera que otro proceso retire su archivo pendiente.
+- Cadenas largas de sustituciones de contexto ya no provocan recursión.
+- Un archivo JSON mal formado se explica en español y con la línea exacta.
+
+### Cambiado
+
+- El build del sitio se divide en pasos con nombre y sus fuentes son archivos de texto en
+  `web/sources/` y `web/overlays/`; los blobs comprimidos desaparecen.
+- El worker calcula su CSP a partir de `overlays/analytics/measured.json`.
+- La documentación deja de repetir recuentos de pruebas, que cambian con cada prueba nueva.
+
+## [0.1.3-draft] - 2026-11-26
+
+Contrato de la web. El núcleo Python conserva su propio formato, `0.1.0-draft`.
+
+### Added
+
+- Dos entradas públicas ES/EN con el mismo rango: construir una copia organizada con el
+  asistente actual o preparar un traslado a otro. La primera genera una petición; no crea
+  ni mantiene el archivo.
+- Guía de exportación con fuentes, inventario, exclusiones y huecos declarados, y guía de
+  recepción asociada.
+- Lector web local: formato, IDs, referencias y dependencias; revisión, selección y salida
+  en JSON/texto o para compartir con guía incluida. No sube contenido ni conserva el
+  paquete tras recargar, y deja la activación vacía.
+- Acuse opcional comparado con la copia exacta preparada: estructura, IDs, estados, huellas
+  de texto y huecos declarados; una coincidencia no demuestra lectura profunda, memoria ni
+  ejecución.
+- Acuerdo de continuidad con seis secciones, revisiones y siguiente exportación, incluido en
+  las peticiones y en la salida seleccionada. Su cumplimiento por un asistente receptor no
+  está demostrado.
+- MCP público de solo lectura con cinco recursos o herramientas: guía de exportación, guía de
+  recepción, acuerdo de continuidad, esquema y ejemplo ficticio. No transporta paquetes
+  privados.
+- Analítica opcional (GA4) solo en páginas públicas, tras consentimiento explícito, con
+  aceptar y rechazar equivalentes, retirada y páginas de privacidad ES/EN. Las pantallas de
+  copia local y de recibo no se miden.
+- Adaptador MCP privado stdio con almacén local recuperable y alcance de un solo paquete,
+  probado con el SDK y datos ficticios. No está desplegado como servicio ni conectado a un
+  asistente nativo.
+- Núcleo Python `0.1.0-draft`: comprobador, revisión y selección, conservación local
+  recuperable, procedencia y vigencia declarativas, preflight simulado de accesos y
+  simulaciones acotadas de horarios y corte sin efectos reales.
+- Prototipo Qt de escritorio sobre el mismo formato: vistas de recuerdos, instrucciones y
+  trabajos, edición acotada y exportación de copias nuevas.
+
+### Changed
+
+- Formatos de la web en `0.1.3-draft`, con fechas explícitamente desconocidas, disparador
+  desconocido y auditoría declarada de lectura de fuentes. Acepta la entrada de versiones
+  anteriores sin actualizar el código raíz.
+- La selección preparada mantiene identidad y bytes estables entre guardar, portapapeles y
+  compartir mientras la selección no cambie; cualquier cambio la invalida junto con el
+  acuse.
+
+### Security
+
+- Las páginas de copia local y de recibo usan política de contenido estricta y no cargan
+  analítica; el MCP público no recibe paquetes ni conecta cuentas.
+
+### No incluido
+
+No forma parte de esta versión, porque no existe: migración automática, exportación íntegra
+de memoria o historial nativos, persistencia en el proveedor, sincronización entre agentes,
+corte operativo sin duplicados, ejecutor universal de trabajos, recepción privada nativa de
+MCP, uso nativo de archivos y compartir en iPhone o Android, instaladores de escritorio
+firmados ni validación en Windows o macOS. El detalle está en [README.md](README.md) y
+[web/README.md](web/README.md).
