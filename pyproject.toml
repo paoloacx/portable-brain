@@ -40,3 +40,7 @@ ignore = ["E701", "E702", "E703", "E401"]
 
 [tool.pytest.ini_options]
 testpaths = ["."]
+# Cloudflare Pages ejecuta `pip install .` al detectar este archivo. No hay nada
+# que instalar: sin modulos declarados, setuptools no intenta descubrir paquetes.
+[tool.setuptools]
+py-modules = []
