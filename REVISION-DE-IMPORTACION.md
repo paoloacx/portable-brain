@@ -6,7 +6,7 @@ Prototipo de desarrollo · Formato 0.1.0-draft
 
 `import_review.py` abre un paquete sin modificarlo y genera un informe por trabajo y por elemento de contexto. Calcula selección, conserva los límites y señala qué falta comprobar antes de importar o activar. No es un importador: no entrega el contexto a Claude/ChatGPT, no guarda una memoria en ellos, no conecta cuentas, no programa nada y no concede permisos.
 
-La suite automatizada se ejecuta en Linux/Python 3.10.12: las pruebas del comprobador y las del informe de importación. No son pruebas de compatibilidad con proveedores ni una prueba de escritorio Windows/macOS. No se ha incorporado código de AgentMove.
+La suite automatizada cubre el comprobador y el informe de importación sobre la biblioteca estándar de Python. No son pruebas de compatibilidad con proveedores ni de empaquetado de escritorio Windows/macOS.
 
 ## Uso solo para desarrollo
 

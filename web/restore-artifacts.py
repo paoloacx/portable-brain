@@ -77,7 +77,7 @@ def apply_analytics():
 
 
 def apply_public_mcp():
-    """Entrada pública de MCP, aprobada por el propietario el 15 de noviembre de 2026."""
+    """Añade la sección pública de MCP de solo lectura en la portada ES/EN."""
     for name, lang in [('index.html', 'es'), ('en.html', 'en')]:
         text = read('site/' + name)
         marker = '<nav aria-label="' + ('Elige tu camino' if lang == 'es' else 'Choose your path') + '"'
@@ -113,7 +113,7 @@ def apply_desktop_notice():
         '\n.desktop-soon{border-top:1px solid var(--line);padding:36px 0 42px}'
         '.desktop-soon h2{font-size:clamp(25px,3vw,32px);line-height:1.2;margin:0 0 14px}'
         '.desktop-soon p{margin:0;max-width:720px;line-height:1.65}\n'))
-    print('Kept MCP in the lower section and added owner-approved Windows/Mac notice.')
+    print('Kept MCP in the lower section and added Windows/Mac notice.')
 
 
 def apply_saving_guidance():
