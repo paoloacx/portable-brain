@@ -63,6 +63,17 @@
         <h2 id="s2">Copia el mensaje o abre tu archivo</h2>
       </div>
       <div class="action-card">
+        <div class="ai-picker-wrap">
+          <span class="ai-picker-label">¿Con qué IA estás hablando? <small>(opcional, adapta los consejos)</small></span>
+          <div class="ai-picker" role="group" aria-label="Elige tu asistente de IA">
+            <button type="button" class="ai-pill" data-ai="general" aria-pressed="true">Cualquiera</button>
+            <button type="button" class="ai-pill" data-ai="chatgpt" aria-pressed="false">ChatGPT</button>
+            <button type="button" class="ai-pill" data-ai="claude" aria-pressed="false">Claude</button>
+            <button type="button" class="ai-pill" data-ai="gemini" aria-pressed="false">Gemini</button>
+            <button type="button" class="ai-pill" data-ai="perplexity" aria-pressed="false">Perplexity</button>
+          </div>
+          <p class="ai-tip" id="ai-tip" role="status"></p>
+        </div>
         <h3 id="step2-title">Copia este mensaje y pégalo en la IA de la que te vas</h3>
         <p id="step2-desc">Le pide a tu asistente actual que prepare un archivo privado con tus recuerdos, preferencias y tareas.</p>
         <div class="action-row">
@@ -92,8 +103,13 @@
         </article>
         <article class="next-card">
           <h3>Leer y ordenar tus recuerdos</h3>
-          <p>Busca por persona, proyecto o tema y revisa con tranquilidad qué tiene guardado tu asistente. Incluye un ejemplo ficticio para probar.</p>
+          <p>Busca por persona, proyecto o tema, descarga tu carpeta portátil (.zip) o revisa qué sabe de ti. Incluye un ejemplo ficticio.</p>
           <a href="/consult.html">Explorar mi cerebro →</a>
+        </article>
+        <article class="next-card">
+          <h3>Comparar dos copias</h3>
+          <p>¿Tienes una copia antigua y una nueva? Compáralas en tu navegador para ver qué recuerdos y tareas han cambiado.</p>
+          <a href="/diff.html">Comparar revisiones →</a>
         </article>
       </div>
     </section>

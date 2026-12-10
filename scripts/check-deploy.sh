@@ -24,10 +24,10 @@ checked=0
 fail () { printf 'FALLO  %s\n' "$1"; failures=$((failures + 1)); }
 
 echo "Comparando $base con web/site"
-for file in index.html en.html facil.html easy.html move.html move-en.html own-brain.html own-brain-en.html \
+for file in index.html en.html facil.html easy.html diff.html diff-en.html move.html move-en.html own-brain.html own-brain-en.html \
             consult.html consult-en.html copy.html copy-en.html receipt.html receipt-en.html \
             privacy.html privacy-en.html app.js app-en.js style.css own-brain.css consult.js \
-            easy.css easy.js analytics.js mcp-connect.js export-guide.txt receive-guide.txt \
+            easy.css easy.js diff.css diff.js brain-zip.js copy-helpers.js analytics.js mcp-connect.js export-guide.txt receive-guide.txt \
             continuity-agreement.txt portable-brain.schema.json example.json robots.txt sitemap.xml; do
   checked=$((checked + 1))
   live="$(curl -fsS --max-time 20 "$base/$file" 2>/dev/null | hash_stdin)"
@@ -36,7 +36,7 @@ for file in index.html en.html facil.html easy.html move.html move-en.html own-b
 done
 
 echo "Revisando CSP por pantalla"
-for page in copy.html copy-en.html receipt.html receipt-en.html consult.html consult-en.html facil.html easy.html; do
+for page in copy.html copy-en.html receipt.html receipt-en.html consult.html consult-en.html facil.html easy.html diff.html diff-en.html; do
   csp="$(curl -fsS -D - -o /dev/null --max-time 20 "$base/$page" 2>/dev/null | tr -d '\r' | awk 'tolower($1)=="content-security-policy:" {print}')"
   case "$csp" in
     *"connect-src 'none'"*) checked=$((checked + 1)) ;;

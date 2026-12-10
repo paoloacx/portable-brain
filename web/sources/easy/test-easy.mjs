@@ -31,6 +31,12 @@ try {
       const loaded = requests.length;
       await ctx.setOffline(true);
 
+      // Switch AI platform pills and verify tailored tips
+      await page.locator('button[data-ai="claude"]').click();
+      assert.ok((await page.locator('#ai-tip').innerText()).includes('Claude'));
+      await page.locator('button[data-ai="chatgpt"]').click();
+      assert.ok((await page.locator('#ai-tip').innerText()).includes('ChatGPT'));
+
       // Default mode is "move"
       await page.locator('#easy-copy').click();
       const moveClip = await page.evaluate(() => navigator.clipboard.readText());

@@ -63,6 +63,17 @@
         <h2 id="s2">Copy the message or open your file</h2>
       </div>
       <div class="action-card">
+        <div class="ai-picker-wrap">
+          <span class="ai-picker-label">Which AI are you using? <small>(optional, tailors quick tips)</small></span>
+          <div class="ai-picker" role="group" aria-label="Choose your AI assistant">
+            <button type="button" class="ai-pill" data-ai="general" aria-pressed="true">Any AI</button>
+            <button type="button" class="ai-pill" data-ai="chatgpt" aria-pressed="false">ChatGPT</button>
+            <button type="button" class="ai-pill" data-ai="claude" aria-pressed="false">Claude</button>
+            <button type="button" class="ai-pill" data-ai="gemini" aria-pressed="false">Gemini</button>
+            <button type="button" class="ai-pill" data-ai="perplexity" aria-pressed="false">Perplexity</button>
+          </div>
+          <p class="ai-tip" id="ai-tip" role="status"></p>
+        </div>
         <h3 id="step2-title">Copy this message and paste it into the AI you are leaving</h3>
         <p id="step2-desc">It asks your current assistant to prepare a single private file with your memories, preferences and tasks.</p>
         <div class="action-row">
@@ -92,8 +103,13 @@
         </article>
         <article class="next-card">
           <h3>Read and organize your memories</h3>
-          <p>Search by person, project or topic and review what your assistant saved. Includes a fictional example to try.</p>
+          <p>Search by person, project or topic, download a tidy portable bundle (.zip), or try the fictional example.</p>
           <a href="/consult-en.html">Explore my brain →</a>
+        </article>
+        <article class="next-card">
+          <h3>Compare two copies</h3>
+          <p>Have an older copy and a newer one? Compare them locally in your browser to see what memories and tasks changed.</p>
+          <a href="/diff-en.html">Compare revisions →</a>
         </article>
       </div>
     </section>

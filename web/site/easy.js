@@ -57,7 +57,23 @@ const copy = lang === 'en' ? {
   fallback: 'No se pudo copiar automáticamente. Selecciona y copia el texto de abajo.'
 };
 
+const aiTips = lang === 'en' ? {
+  general: 'Tip: Paste the message in a chat where your assistant knows you best. If it cannot attach a downloadable file, ask it to show the text block so you can save it as a .json file.',
+  chatgpt: 'Tip for ChatGPT: Open a new chat (with Memory enabled in your account) and paste the message. If it gives you a download link, save it; if not, copy the JSON block it outputs.',
+  claude: 'Tip for Claude: Paste the message in a conversation or inside your main Project. When handing a copy to Claude later, you can attach the .json file or upload the readable summary from your .zip bundle to a Project.',
+  gemini: 'Tip for Gemini: Paste the message in your usual Gemini chat. If Gemini replies with a code block instead of a file, copy that block and save it (or paste it into the next assistant).',
+  perplexity: 'Tip for Perplexity: Perplexity remembers profile details and Threads rather than a single memory file. Ask it to summarize what it can see in your profile/thread; it will list what is outside its reach.'
+} : {
+  general: 'Consejo: pega el mensaje en un chat donde tu IA te conozca bien. Si no puede darte un archivo descargable, pídele el bloque de texto para guardarlo como archivo .json.',
+  chatgpt: 'Consejo para ChatGPT: abre un chat nuevo (con la memoria activada en tu cuenta) y pega el mensaje. Si te da un enlace de descarga, guárdalo; si no, copia el bloque JSON que te devuelva.',
+  claude: 'Consejo para Claude: pega el mensaje en una conversación o en tu Proyecto principal. Al llevarle una copia después, puedes adjuntar el archivo .json o subir el resumen legible de tu paquete .zip a un Proyecto.',
+  gemini: 'Consejo para Gemini: pega el mensaje en tu chat habitual de Gemini. Si responde con un bloque de texto en vez de un archivo descargable, cópialo y guárdalo (o pégalo directamente en tu nueva IA).',
+  perplexity: 'Consejo para Perplexity: Perplexity guarda datos de perfil e hilos más que una memoria única. Te devolverá lo que pueda leer en tu perfil o hilo actual e indicará qué queda fuera de su alcance.'
+};
+
 const buttons = [...document.querySelectorAll('.goal-btn')];
+const aiButtons = [...document.querySelectorAll('.ai-pill')];
+const aiTipEl = document.getElementById('ai-tip');
 const titleEl = document.getElementById('step2-title');
 const descEl = document.getElementById('step2-desc');
 const copyBtn = document.getElementById('easy-copy');
@@ -67,6 +83,11 @@ const textEl = document.getElementById('easy-prompt');
 const manualEl = document.getElementById('easy-manual');
 
 let current = 'move';
+
+function renderAi(ai) {
+  aiButtons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.ai === ai)));
+  if (aiTipEl) aiTipEl.textContent = aiTips[ai] || aiTips.general;
+}
 
 function render(mode) {
   current = mode;
@@ -82,6 +103,7 @@ function render(mode) {
 }
 
 buttons.forEach(btn => btn.addEventListener('click', () => render(btn.dataset.goal)));
+aiButtons.forEach(btn => btn.addEventListener('click', () => renderAi(btn.dataset.ai)));
 
 copyBtn.addEventListener('click', async () => {
   try {
@@ -96,3 +118,4 @@ copyBtn.addEventListener('click', async () => {
 });
 
 render('move');
+renderAi('general');

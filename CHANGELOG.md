@@ -10,8 +10,18 @@ paquetes. Estado y límites: [README.md](README.md).
 ### Añadido
 
 - Versión fácil ES/EN (`/facil.html` y `/easy.html`) sin tecnicismos ni analítica, con
-  selector de objetivo en 3 pasos, copia en un clic y preguntas frecuentes, más su prueba
-  automatizada (`web/test-easy.mjs`).
+  selector de objetivo en 3 pasos, selector de IA (`ChatGPT`, `Claude`, `Gemini`,
+  `Perplexity`), copia en un clic y preguntas frecuentes, más su prueba automatizada
+  (`web/test-easy.mjs`).
+- Descarga empaquetada local en `.zip` (`brain-zip.js`, sin dependencias) en `/copy.html`,
+  `/copy-en.html`, `/consult.html` y `/consult-en.html`: incluye el JSON exacto, un resumen
+  legible en Markdown, `LEEME-PRIMERO.txt` y la guía de recepción.
+- Buscador y filtros locales, detector heurístico de posibles datos sensibles (claves,
+  contraseñas, IBAN, tarjetas, DNI) y botón de petición de reparación en un clic cuando un
+  JSON falla la validación en `/copy.html` y `/copy-en.html`.
+- Comparador visual local de dos copias (`/diff.html` y `/diff-en.html`) con ejemplo
+  ficticio, sin subida de archivos y CSP estricta (`connect-src 'none'`), probado en
+  `web/test-bundle-diff.mjs`.
 - Metadatos Open Graph, enlaces `canonical`/`hreflang`, `robots.txt` y `sitemap.xml`.
 - Cabeceras de seguridad adicionales en `_worker.js`: `Strict-Transport-Security`,
   `X-Frame-Options: DENY` y `Permissions-Policy`.

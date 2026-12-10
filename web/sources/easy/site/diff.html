@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>Comparar dos copias · Portable Brain</title>
+  <meta content="Compara dos copias Portable Brain en tu navegador para ver qué recuerdos, instrucciones y tareas han cambiado, sin subir nada." name="description"/>
+  <link rel="canonical" href="https://portablebrain.mirloapps.es/diff.html"/>
+  <link rel="alternate" hreflang="es" href="https://portablebrain.mirloapps.es/diff.html"/>
+  <link rel="alternate" hreflang="en" href="https://portablebrain.mirloapps.es/diff-en.html"/>
+  <link href="/favicon.png" rel="icon" type="image/png"/>
+  <link href="/style.css" rel="stylesheet"/>
+  <link href="/copy.css" rel="stylesheet"/>
+  <link href="/diff.css" rel="stylesheet"/>
+</head>
+<body>
+  <header>
+    <a aria-label="Portable Brain, inicio" class="brand" href="/"><img alt="" height="44" src="/icon.png" width="44"/>Portable Brain</a>
+    <span class="release">Beta</span>
+    <nav aria-label="Idioma / Language" class="language-switch">
+      <a aria-current="page" href="/diff.html" lang="es">Español</a>
+      <a href="/diff-en.html" lang="en">English</a>
+    </nav>
+  </header>
+
+  <main class="diff-main">
+    <section class="diff-hero">
+      <p class="back-link"><a href="/">← Volver al inicio</a> · <a href="/facil.html">Versión fácil</a></p>
+      <p class="eyebrow">COMPARADOR LOCAL · SIN SUBIR ARCHIVOS</p>
+      <h1>Compara dos copias de tu cerebro</h1>
+      <p>Elige una copia anterior y una copia nueva para ver de un vistazo qué recuerdos se añadieron, qué instrucciones cambiaron y qué tareas actualizaron su estado. Todo ocurre en tu navegador y se borra al cerrar la pestaña.</p>
+    </section>
+
+    <div class="diff-pickers">
+      <section class="diff-card">
+        <h2>1. Copia anterior</h2>
+        <p>El archivo antiguo que quieres usar como referencia.</p>
+        <button class="file-label" id="choose-old" type="button">Elegir copia anterior</button>
+        <input accept=".json,application/json" hidden id="old-file" type="file"/>
+        <p class="diff-meta" id="old-meta" role="status"></p>
+      </section>
+      <section class="diff-card">
+        <h2>2. Copia nueva</h2>
+        <p>La versión más reciente que te dio tu asistente o que revisaste.</p>
+        <button class="file-label" id="choose-new" type="button">Elegir copia nueva</button>
+        <input accept=".json,application/json" hidden id="new-file" type="file"/>
+        <p class="diff-meta" id="new-meta" role="status"></p>
+      </section>
+    </div>
+
+    <div class="diff-actions">
+      <button class="secondary" id="diff-demo" type="button">Probar con ejemplo ficticio</button>
+      <button class="secondary" id="diff-clear" type="button">Limpiar comparación</button>
+    </div>
+    <p class="diff-status" id="diff-status" role="status" aria-live="polite"></p>
+
+    <section id="diff-result" hidden aria-live="polite">
+      <div class="diff-summary">
+        <div class="stat-box stat-added"><strong id="stat-added">+0</strong><span>Nuevos</span></div>
+        <div class="stat-box stat-changed"><strong id="stat-changed">~0</strong><span>Modificados</span></div>
+        <div class="stat-box stat-removed"><strong id="stat-removed">−0</strong><span>Eliminados</span></div>
+        <div class="stat-box stat-same"><strong id="stat-same">0</strong><span>Sin cambios</span></div>
+      </div>
+      <div class="diff-list" id="diff-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Portable Brain · Comparación local, sin cuenta</span>
+    <nav>
+      <a href="/facil.html">Versión fácil</a>
+      <a href="/copy.html">Abrir mi copia</a>
+      <a href="/consult.html">Explorar mi cerebro</a>
+      <a href="/privacy.html">Privacidad</a>
+    </nav>
+  </footer>
+  <script type="module" src="/diff.js"></script>
+</body>
+</html>

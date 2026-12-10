@@ -229,9 +229,67 @@
 
 .next-cards {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 16px;
   margin-top: 16px;
+}
+
+.ai-picker-wrap {
+  margin-bottom: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ai-picker-label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.ai-picker-label small {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.ai-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ai-pill {
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid #c5d1be;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: background .15s ease, border-color .15s ease;
+}
+
+.ai-pill:hover {
+  background: #e9f1df;
+}
+
+.ai-pill[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.ai-tip {
+  margin: 12px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #36473d;
+  background: #f3f7ed;
+  border-left: 3px solid #6b911c;
+  padding: 10px 14px;
+  border-radius: 4px;
 }
 
 .next-card {

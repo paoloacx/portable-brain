@@ -8,7 +8,7 @@
   },
   "scripts": {
     "build": "python3 restore-artifacts.py",
-    "test": "node test-entry.mjs && node test-easy.mjs && node test-own-brain.mjs && node test-bilingual.mjs && node test-continuity-delivery.mjs && node test-journey.mjs && node test-worker.mjs && node test-sdk.mjs && node test-agreement.mjs && node test-receipt.mjs && node test-receipt-ui.mjs && node test-mcp-receipt.mjs && node test-unknowns.mjs && node test-real-generated.mjs && node test-consult.mjs && node test-progress.mjs && node test-vocabulary.mjs && node test-local-copy.mjs && node test-local-copy-en.mjs && node test-private-mcp.mjs && node test-private-recovery.mjs && node test-private-scope.mjs && node test-private-store.mjs",
+    "test": "node test-entry.mjs && node test-easy.mjs && node test-bundle-diff.mjs && node test-own-brain.mjs && node test-bilingual.mjs && node test-continuity-delivery.mjs && node test-journey.mjs && node test-worker.mjs && node test-sdk.mjs && node test-agreement.mjs && node test-receipt.mjs && node test-receipt-ui.mjs && node test-mcp-receipt.mjs && node test-unknowns.mjs && node test-real-generated.mjs && node test-consult.mjs && node test-progress.mjs && node test-vocabulary.mjs && node test-local-copy.mjs && node test-local-copy-en.mjs && node test-private-mcp.mjs && node test-private-recovery.mjs && node test-private-scope.mjs && node test-private-store.mjs",
     "test:private": "node test-private-mcp.mjs && node test-private-recovery.mjs && node test-private-scope.mjs && node test-private-store.mjs"
   },
   "dependencies": {
