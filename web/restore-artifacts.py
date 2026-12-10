@@ -21,7 +21,7 @@ import re
 import zlib
 from pathlib import Path
 
-from buildlib import overlay, read, run, write
+from buildlib import copy_sources, overlay, read, run, write
 
 ROOT = Path(__file__).resolve().parent
 SITE = ROOT / 'site'
@@ -207,6 +207,7 @@ def main():
     run('continuity-sources.py')
     run('entry-sources.py')
     run('consult-sources.py')
+    copy_sources('easy')
     apply_analytics()
     apply_public_mcp()
     apply_desktop_notice()

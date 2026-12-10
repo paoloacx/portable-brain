@@ -11,6 +11,9 @@ Beta pública: <https://portablebrain.mirloapps.es/>
 
 ## Qué hace
 
+- **Versión fácil ES/EN (`/facil.html` y `/easy.html`):** guía en 3 pasos sin tecnicismos
+  ni analítica para personas no técnicas que quieren guardar una copia, cambiar de IA o
+  explorar qué sabe su asistente, con copia en un clic y preguntas frecuentes.
 - **Dos entradas públicas ES/EN:** construir una copia organizada con el asistente actual
   o preparar un traslado a otro. La primera genera una petición; no crea ni mantiene el
   archivo por sí misma.

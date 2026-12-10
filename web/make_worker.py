@@ -14,8 +14,8 @@ analytics_csp=(overlays/'csp.txt').read_text().strip()
 code+='const MEASURED='+json.dumps(measured)+';\nconst ANALYTICS_CSP='+json.dumps(analytics_csp)+';\n'
 code+='''const VERSION='2025-11-25';
 const entries=[{name:'get_export_guide',file:'export-guide.txt',description:'Read the public export guide. Prepare a private copy without importing or activating.'},{name:'get_receiving_guide',file:'receive-guide.txt',description:'Read reception and separately owner-authorized continuity guidance. Does not activate work.'},{name:'get_continuity_agreement',file:'continuity-agreement.txt',description:'Read the portable work discipline agreement. It grants no access, authority, storage or scheduling.'},{name:'get_package_schema',file:'portable-brain.schema.json',description:'Read the draft Portable Brain 0.1.3 package schema.'},{name:'get_fictional_example',file:'example.json',description:'Read a fictional context example with an inactive routine.'}];
-const types={'html':'text/html; charset=utf-8','css':'text/css; charset=utf-8','js':'application/javascript; charset=utf-8','txt':'text/plain; charset=utf-8','json':'application/json; charset=utf-8','svg':'image/svg+xml'};
-const baseHeaders={'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Cache-Control':'no-store','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; form-action 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"};
+const types={'html':'text/html; charset=utf-8','css':'text/css; charset=utf-8','js':'application/javascript; charset=utf-8','txt':'text/plain; charset=utf-8','json':'application/json; charset=utf-8','svg':'image/svg+xml','xml':'application/xml; charset=utf-8'};
+const baseHeaders={'X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer','Strict-Transport-Security':'max-age=31536000; includeSubDomains','Permissions-Policy':'camera=(), microphone=(), geolocation=(), payment=(), usb=()','Cache-Control':'no-store','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; form-action 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"};
 function json(data,status=200){return new Response(JSON.stringify(data),{status,headers:{...baseHeaders,'Content-Type':'application/json'}})}
 function err(id,code,message,status=200){return json({jsonrpc:'2.0',id,error:{code,message}},status)}
 function resource(e){return {uri:'portablebrain://public/'+e.file,name:e.name,mimeType:e.file.endsWith('.json')?'application/json':'text/plain',description:e.description}}
@@ -25,7 +25,7 @@ try{path=decodeURIComponent(url.pathname)}catch{return new Response('Invalid pat
 if(path!='/mcp'){
  if(!['GET','HEAD'].includes(request.method))return new Response('Method not allowed',{status:405,headers:{Allow:'GET, HEAD'}});
  const name=path==='/'?'index.html':path.slice(1);
- if(Object.hasOwn(BINARY,name))return new Response(request.method==='HEAD'?null:Uint8Array.from(atob(BINARY[name]),c=>c.charCodeAt(0)),{headers:{...baseHeaders,'Content-Type':'image/png'}});
+ if(Object.hasOwn(BINARY,name))return new Response(request.method==='HEAD'?null:Uint8Array.from(atob(BINARY[name]),c=>c.charCodeAt(0)),{headers:{...baseHeaders,'Cache-Control':'public, max-age=3600','Content-Type':'image/png'}});
  if(!Object.hasOwn(ASSETS,name))return new Response('Not found',{status:404,headers:baseHeaders});
  return new Response(request.method==='HEAD'?null:ASSETS[name],{headers:{...baseHeaders,...(MEASURED.includes(name)?{'Content-Security-Policy':ANALYTICS_CSP}:{}),'Content-Type':types[name.split('.').pop()]||'text/plain'}});
 }

@@ -14,7 +14,7 @@ genera y que añade las cabeceras de seguridad y el MCP público de solo lectura
 En el panel (Settings → Build configuration):
 
 - Repositorio: `paoloacx/portable-brain`, rama de producción `main`.
-- Comando de build: `cd web && python3 restore-artifacts.py`.
+- Comando de build: `python3 web/restore-artifacts.py`.
 - Directorio de salida: `web/site`.
 - Sin variables de entorno ni secretos: el build no usa cuentas ni claves.
 
@@ -30,13 +30,10 @@ versiona: el MCP y las cabeceras dejarían de actualizarse.
 
 ## Ramas y vistas previas
 
-`main` publica en producción. Para las demás ramas, Pages solo crea vista previa si el
-proyecto lo tiene activado (Settings → Builds & deployments → Preview deployments: *All
-non-Production branches*); con la forma `<rama>.portablebrain-mirlo.pages.dev`.
-
-Con la configuración actual las ramas no se publican: lo que se sube a una rama solo se ve
-al fusionarlo en `main`. Para revisar el sitio antes de fusionar, activa esa opción en el
-panel y apunta el script a la URL de la vista previa.
+`main` publica en producción. Con la configuración actual de Cloudflare Pages
+(*Preview deployments: All non-Production branches*), las demás ramas generan una
+vista previa automática en `<rama>.portablebrain-mirlo.pages.dev` para revisar cambios
+antes de fusionar en `main`.
 
 ## Comprobación
 
@@ -46,11 +43,12 @@ make deploy-check                                   # dominio propio
 ./scripts/check-deploy.sh https://<rama>.portablebrain-mirlo.pages.dev
 ```
 
-El script compara los 19 archivos publicados con `web/site` del repositorio, revisa la
-CSP de las catorce páginas (seis pantallas locales con `connect-src 'none'` y ocho páginas
-medidas con la analítica opcional), pide `initialize` al MCP público, comprueba que
-`GET /mcp` responde 405 y que las rutas internas devuelven 404. Solo lee: no despliega
-nada.
+El script compara los archivos publicados con `web/site` del repositorio (incluidas las
+pantallas de versión fácil `/facil.html` y `/easy.html`, `robots.txt` y `sitemap.xml`),
+revisa la CSP de las pantallas locales (`connect-src 'none'`) y de las páginas medidas con
+la analítica opcional, verifica las cabeceras de seguridad (`HSTS`, `X-Frame-Options`,
+`Permissions-Policy`), pide `initialize` al MCP público, comprueba que `GET /mcp` responde
+405 y que las rutas internas devuelven 404. Solo lee: no despliega nada.
 
 ## Qué comprueba el script
 

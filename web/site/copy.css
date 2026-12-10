@@ -3,3 +3,4 @@
 .journey{display:flex;flex-wrap:wrap;gap:8px 20px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:28px}.journey a{font-size:14px;min-height:44px;display:flex;align-items:center}.handoff-start{border-top:1px solid var(--line);margin-top:36px;padding-top:28px}.prepared-id{overflow-wrap:anywhere}.handoff-start h3{font-size:21px}.handoff-start .receipt-page{max-width:none}.handoff-start [hidden]{display:none!important}.handoff-start #prepared-next{padding:20px;border:1px solid var(--line);background:white}.handoff-start .receipt-step h2{font-size:23px}.handoff-start .receipt-step{margin-top:22px}
 
 .handoff-start>p.small{margin-top:16px}
+.file-actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 10px}

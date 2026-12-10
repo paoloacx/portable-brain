@@ -9,6 +9,12 @@ paquetes. Estado y límites: [README.md](README.md).
 
 ### Añadido
 
+- Versión fácil ES/EN (`/facil.html` y `/easy.html`) sin tecnicismos ni analítica, con
+  selector de objetivo en 3 pasos, copia en un clic y preguntas frecuentes, más su prueba
+  automatizada (`web/test-easy.mjs`).
+- Metadatos Open Graph, enlaces `canonical`/`hreflang`, `robots.txt` y `sitemap.xml`.
+- Cabeceras de seguridad adicionales en `_worker.js`: `Strict-Transport-Security`,
+  `X-Frame-Options: DENY` y `Permissions-Policy`.
 - Integración continua: núcleo en Python 3.9 y 3.12, web en Node 22 con Chromium, guardián
   de esquemas y `ruff`. Falla si reconstruir `web/site` cambia algo versionado.
 - `Makefile` (`test`, `build`, `schemas`, `lint`, `verify`, `deploy-check`) y
@@ -23,6 +29,15 @@ paquetes. Estado y límites: [README.md](README.md).
 
 ### Corregido
 
+- Enlaces de flujo corregidos en `/copy.html`, `/copy-en.html`, `/own-brain.html` y
+  `/own-brain-en.html` para apuntar a `/move.html` y `/move-en.html` en lugar de la portada.
+- Paridad ES/EN en `/en.html` (tres caminos en la introducción y el aviso inferior),
+  espaciado de botones en `/copy.html`, placeholder del buscador en `/consult.html` y
+  comentarios duplicados en `consult.css`.
+- Banner de consentimiento de analítica armonizado con la paleta visual del sitio y
+  vulnerabilidad crítica de `cross-spawn` corregida en `web/package-lock.json`.
+- `DEPLOY.md` y `wrangler.toml` actualizados para reflejar el comando de build y las vistas
+  previas reales de Cloudflare Pages.
 - `validate.py` ya no se bloquea con archivos que no son regulares ni lee sin límite, y
   acepta los tipos numéricos y booleanos del esquema.
 - Un trabajo con disparador de evento ya no desaparece en silencio del preflight de accesos.
