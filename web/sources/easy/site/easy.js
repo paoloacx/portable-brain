@@ -29,7 +29,7 @@ const copy = lang === 'en' ? {
     nextHref: '/consult-en.html',
     nextLabel: 'Open the explorer (includes example) →'
   },
-  copied: 'Copied! Now paste it into your AI chat and send it. Nothing was sent from this page.',
+  copied: 'Copied. Paste it into your assistant chat. Nothing was sent from this page.',
   fallback: 'Automatic copy was not available. Select and copy the text below.'
 } : {
   save: {
@@ -53,7 +53,7 @@ const copy = lang === 'en' ? {
     nextHref: '/consult.html',
     nextLabel: 'Abrir el explorador (incluye ejemplo) →'
   },
-  copied: '¡Copiado! Ahora pégalo en el chat de tu IA y envíalo. Esta página no ha enviado nada.',
+  copied: 'Copiado. Pégalo en el chat de tu asistente. Esta página no ha enviado nada.',
   fallback: 'No se pudo copiar automáticamente. Selecciona y copia el texto de abajo.'
 };
 

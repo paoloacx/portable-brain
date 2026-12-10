@@ -162,33 +162,33 @@ export function buildBrainBundle(pkg, {lang = 'es', jsonText, receiverGuide = ''
   const rawJson = jsonText || (JSON.stringify(pkg, null, 2) + '\n');
   const readme = en
     ? [
-        'MY PORTABLE BRAIN — ORGANIZED COPY',
-        '==================================',
+        'PORTABLE BRAIN — PACKAGED COPY',
+        '==============================',
         '',
-        'What is inside this folder:',
-        '1. portable-brain.json  -> The exact structured file to attach to any AI assistant or open at https://portablebrain.mirloapps.es/copy-en.html',
-        '2. readable-summary.md  -> Your memories, instructions and tasks in plain text you can read in any editor forever.',
+        'Files included:',
+        '1. portable-brain.json  -> Structured file to attach to an AI assistant or open at https://portablebrain.mirloapps.es/copy-en.html',
+        '2. readable-summary.md  -> Plain-text list of memories, instructions and tasks readable in any text editor.',
         '3. guide-for-new-ai.txt -> Instructions for a receiving AI assistant (read-only; nothing is activated automatically).',
         '',
-        'Recommended way to keep it tidy:',
-        '- Unzip this folder inside ONE private place you always remember (for example: Documents/PortableBrain, iCloud Drive, or Google Drive).',
-        '- Keep it private. Never upload it to a public link.',
-        '- Whenever you get a newer copy later, you can compare both at https://portablebrain.mirloapps.es/diff-en.html',
+        'Notes:',
+        '- Unzip this folder in a private location on your computer or cloud drive.',
+        '- Do not share it through a public link.',
+        '- To compare two versions later, open https://portablebrain.mirloapps.es/diff-en.html',
         ''
       ].join('\n')
     : [
-        'MI CEREBRO PORTABLE — COPIA ORGANIZADA',
-        '======================================',
+        'PORTABLE BRAIN — COPIA EMPAQUETADA',
+        '==================================',
         '',
-        'Qué contiene esta carpeta:',
-        '1. cerebro-portable.json -> El archivo estructurado exacto para adjuntar a cualquier asistente de IA o abrir en https://portablebrain.mirloapps.es/copy.html',
-        '2. resumen-legible.md    -> Tus recuerdos, instrucciones y tareas en texto claro para leerlos con cualquier editor siempre que quieras.',
+        'Archivos incluidos:',
+        '1. cerebro-portable.json -> Archivo estructurado para adjuntar a un asistente de IA o abrir en https://portablebrain.mirloapps.es/copy.html',
+        '2. resumen-legible.md    -> Lista en texto plano con recuerdos, instrucciones y tareas legible en cualquier editor.',
         '3. guia-para-otra-ia.txt -> Instrucciones para un asistente receptor (solo lectura; nada se activa automáticamente).',
         '',
-        'Cómo guardarlo de forma ordenada:',
-        '- Descomprime esta carpeta dentro de UN único lugar privado que siempre recuerdes (por ejemplo: Documentos/PortableBrain, iCloud Drive o Google Drive).',
-        '- Mantenlo privado. Nunca lo compartas con un enlace público.',
-        '- Cuando tengas una copia más reciente, puedes comparar ambas en https://portablebrain.mirloapps.es/diff.html',
+        'Notas:',
+        '- Descomprime esta carpeta en una ubicación privada de tu ordenador o nube personal.',
+        '- No la compartas con un enlace público.',
+        '- Para comparar dos versiones más adelante, abre https://portablebrain.mirloapps.es/diff.html',
         ''
       ].join('\n');
 
